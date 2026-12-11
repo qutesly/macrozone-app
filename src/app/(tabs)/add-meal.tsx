@@ -1,22 +1,46 @@
+import { colors, globalStyles } from "@/styles/global";
+import { useState } from "react";
 import {
-  View,
-  Text,
+  Alert,
   StyleSheet,
+  Text,
   TextInput,
   TouchableOpacity,
+  View,
 } from "react-native";
-import { useState } from "react";
-import { globalStyles, colors } from "@/styles/global";
+import { addMeal } from "@/storage/meals";
+import { router } from "expo-router";
 
-export default function AddMeal() {
+export default function AddMealScreen() {
   const [name, setName] = useState("");
   const [calories, setCalories] = useState("");
   const [protein, setProtein] = useState("");
   const [carbs, setCarbs] = useState("");
   const [fat, setFat] = useState("");
 
-  const handleAddMeal = () => {
-    console.log({ name, calories, protein, carbs, fat });
+  const handleAddMeal = async () => {
+    if (!name || !calories) {
+      Alert.alert("Error", "Please enter a meal name and calories.");
+      return;
+    }
+
+    await addMeal({
+      name,
+      calories: Number(calories),
+      protein: Number(protein) || 0,
+      carbs: Number(carbs) || 0,
+      fat: Number(fat) || 0,
+    });
+
+    setName("");
+    setCalories("");
+    setProtein("");
+    setCarbs("");
+    setFat("");
+
+    Alert.alert("Success", "Meals added successfully");
+
+    router.push("/");
   };
 
   return (
@@ -85,7 +109,7 @@ const styles = StyleSheet.create({
   row: {
     flexDirection: "row",
     gap: 10,
-  }
+  },
   rowInput: {
     flex: 1,
   },
