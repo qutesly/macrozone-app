@@ -3781,6 +3781,17 @@ __metadata:
   languageName: node
   linkType: hard
 
+"expo-clipboard@npm:~55.0.17":
+  version: 55.0.17
+  resolution: "expo-clipboard@npm:55.0.17"
+  peerDependencies:
+    expo: "*"
+    react: "*"
+    react-native: "*"
+  checksum: 10c0/aa1bf089051f9dea281777c7b7ef4bb83c32f26658c30ddcd923f98dfb4b6fbf96f523f99c3af0cb24fc8dd500da33b630d5e623ee5391623f4efc6329d11842
+  languageName: node
+  linkType: hard
+
 "expo-constants@npm:~55.0.17":
   version: 55.0.17
   resolution: "expo-constants@npm:55.0.17"
@@ -3835,6 +3846,15 @@ __metadata:
     react: "*"
     react-native: "*"
   checksum: 10c0/38bc58d5feca22e9e24b12841011263975711c6aeaf527eca5521fcaa633a94236d406b419d446735b814b4efc4ac052645e6543acba19e6a7c0f94e43358cb9
+  languageName: node
+  linkType: hard
+
+"expo-haptics@npm:~55.0.18":
+  version: 55.0.18
+  resolution: "expo-haptics@npm:55.0.18"
+  peerDependencies:
+    expo: "*"
+  checksum: 10c0/1767bfc69696eb507559d203085dac53713146c0542abbc9f637d23e5117aaaa7ea065fe93ae8b00f7eaa0a80770dc0981110fb85d418080529555e70661bec7
   languageName: node
   linkType: hard
 
@@ -5010,10 +5030,12 @@ __metadata:
     "@react-navigation/native": "npm:^7.1.33"
     "@types/react": "npm:~19.2.2"
     expo: "npm:~55.0.29"
+    expo-clipboard: "npm:~55.0.17"
     expo-constants: "npm:~55.0.17"
     expo-device: "npm:~55.0.20"
     expo-font: "npm:~55.0.8"
     expo-glass-effect: "npm:~55.0.11"
+    expo-haptics: "npm:~55.0.18"
     expo-image: "npm:~55.0.11"
     expo-linking: "npm:~55.0.17"
     expo-router: "npm:~55.0.18"

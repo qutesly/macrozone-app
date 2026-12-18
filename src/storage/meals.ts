@@ -47,3 +47,7 @@ export const deleteMeal = async (id: string): Promise<void> => {
     console.error("Error deleting meal from AsyncStorage:", error);
   }
 };
+
+export const clearAllMeals = async (): Promise<void> => {
+  await AsyncStorage.removeItem(MEALS_KEY);
+};

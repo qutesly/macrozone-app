@@ -1,4 +1,5 @@
 import { deleteMeal } from "@/storage/meals";
+import * as Haptics from "expo-haptics";
 import { Alert, StyleSheet, Text, TouchableOpacity } from "react-native";
 
 interface MealItemProps {
@@ -31,6 +32,7 @@ export default function MealItem({
         style: "destructive",
         onPress: async () => {
           await deleteMeal(id);
+          Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
           onDelete();
         },
       },
